@@ -1,0 +1,23 @@
+[package]
+name = "llmconsole"
+version = "0.1.0"
+edition = "2024"
+description = "Interactive Terminal UI for Managing Local LLMs"
+license = "MIT"
+repository = "https://github.com/sajjadrahat/llmconsole"
+homepage = "https://github.com/sajjadrahat/llmconsole"
+readme = "README.md"
+keywords = ["llm", "ollama", "tui", "terminal", "rust"]
+categories = ["command-line-utilities"]
+
+[dependencies]
+anyhow = "1.0"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+crossterm = "0.29"
+directories = "6.0"
+ratatui = "0.29"
+reqwest = { version = "0.12", features = ["json", "rustls-tls"] }
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+tokio = { version = "1.48", features = ["full"] }
+which = "8.0"

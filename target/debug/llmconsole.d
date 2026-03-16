@@ -1,0 +1,1 @@
+/Users/srahat/Desktop/MLDE/Emerging\ Technologies/llmconsole/target/debug/llmconsole: /Users/srahat/Desktop/MLDE/Emerging\ Technologies/llmconsole/src/app.rs /Users/srahat/Desktop/MLDE/Emerging\ Technologies/llmconsole/src/doctor.rs /Users/srahat/Desktop/MLDE/Emerging\ Technologies/llmconsole/src/main.rs /Users/srahat/Desktop/MLDE/Emerging\ Technologies/llmconsole/src/ollama.rs
