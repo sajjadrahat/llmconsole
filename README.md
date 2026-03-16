@@ -10,14 +10,23 @@
 - Remove installed Ollama models
 - Check runtime availability from inside the app
 
-## Install for users
+## Requirements
 
-The easiest path for normal users is:
+- [Ollama](https://ollama.com/download)
+- Rust + Cargo only if running from source
+
+If Ollama is missing or not running, the app still opens and shows setup guidance in `System Check` and runtime-help dialogs.
+
+## Easy run guide
+
+### For normal users
 
 1. Open the latest GitHub Release
-2. Download the archive for their OS
+2. Download the file for your OS
 3. Extract it
-4. Run `llmconsole`
+4. Install Ollama: [https://ollama.com/download](https://ollama.com/download)
+5. Start Ollama
+6. Run `llmconsole`
 
 Release targets:
 
@@ -25,18 +34,75 @@ Release targets:
 - Linux
 - Windows
 
-If users want to run from source instead, they can still use Cargo.
+### macOS
 
-## What users need installed
+1. Download the macOS release archive
+2. Extract it
+3. Install Ollama
+4. Start Ollama:
 
-`llmconsole` is the UI. Ollama is the runtime.
+```bash
+ollama serve
+```
 
-Users need:
+5. Run:
 
-- Rust + Cargo only if running from Git/source
-- [Ollama](https://ollama.com/) installed
+```bash
+./llmconsole
+```
 
-If Ollama is missing or not running, the app still opens and shows setup guidance in `System Check` and runtime-help dialogs.
+### Linux
+
+1. Download the Linux release archive
+2. Extract it
+3. Install Ollama
+4. Start Ollama:
+
+```bash
+ollama serve
+```
+
+5. Run:
+
+```bash
+./llmconsole
+```
+
+### Windows
+
+1. Download the Windows release archive
+2. Extract it
+3. Install Ollama
+4. Start Ollama in PowerShell:
+
+```powershell
+ollama serve
+```
+
+5. Run `llmconsole.exe`
+
+### For developers
+
+If you want to run from source:
+
+```bash
+git clone https://github.com/sajjadrahat/llmconsole.git
+cd llmconsole
+cargo run
+```
+
+If you want to build a local release binary from source:
+
+```bash
+git clone https://github.com/sajjadrahat/llmconsole.git
+cd llmconsole
+cargo build --release
+```
+
+Built binary paths:
+
+- macOS / Linux: `target/release/llmconsole`
+- Windows: `target\\release\\llmconsole.exe`
 
 ## Background processes and memory
 
@@ -58,28 +124,55 @@ pkill ollama
 
 or stop the terminal/process where `ollama serve` is running.
 
+## Remove LLMConsole
+
+### If installed from a GitHub Release
+
+- Delete the extracted `llmconsole` file
+- Delete the extracted folder if you no longer need it
+
+### If built from source
+
+- Delete the cloned project folder
+- or at minimum delete the built binary:
+  - macOS / Linux: `target/release/llmconsole`
+  - Windows: `target\\release\\llmconsole.exe`
+
+### If installed with Cargo
+
+```bash
+cargo uninstall llmconsole
+```
+
+### Optional: stop Ollama too
+
+If you also want to stop the Ollama background service:
+
+- close it from the app exit dialog
+- or stop it manually with:
+
+```bash
+pkill ollama
+```
+
 ## Supported targets
 
 - macOS
 - Linux
 - Windows
 
-## Run from Git
+## Open source
 
-```bash
-cd "/Users/srahat/Desktop/MLDE/Emerging Technologies/llmconsole"
-cargo run
-```
+This project uses the MIT license:
 
-## Build a local binary
+- [LICENSE](LICENSE)
 
-```bash
-cd "/Users/srahat/Desktop/MLDE/Emerging Technologies/llmconsole"
-cargo install --path .
-llmconsole
-```
+Contribution files:
 
-## GitHub Releases
+- [CONTRIBUTING.md](CONTRIBUTING.md)
+- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+
+## For maintainers
 
 This repo is set up for release builds through GitHub Actions.
 
@@ -97,71 +190,6 @@ GitHub Actions will build release archives for:
 - Windows x86_64
 
 and attach them to the GitHub Release automatically.
-
-## Ollama setup
-
-Install Ollama from:
-
-- [Ollama Download](https://ollama.com/download)
-
-### macOS
-
-- Download Ollama from the official download page
-- Move it to `Applications`
-- Open it once
-- If needed, run:
-
-```bash
-ollama serve
-```
-
-### Windows
-
-- Download `OllamaSetup.exe` from the official download page
-- Run the installer
-- Open Ollama from the Start menu
-- If needed, run:
-
-```powershell
-ollama serve
-```
-
-### Linux
-
-- Install with:
-
-```bash
-curl -fsSL https://ollama.com/install.sh | sh
-```
-
-- Start it when needed:
-
-```bash
-ollama serve
-```
-
-Ollama is required for:
-
-- installed model listing
-- model installs
-- model runs
-- model removal
-
-## Typical flow
-
-1. Start Ollama:
-
-```bash
-ollama serve
-```
-
-2. Open `LLMConsole`
-3. Go to `Search Models`
-4. Pick a model and install it
-5. Go to `Run Model`
-6. Enter a prompt and run it
-
-If Ollama is missing or not running, `LLMConsole` shows a popup with install or start instructions for the current OS.
 
 ## Recommended starter models
 
