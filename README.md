@@ -51,6 +51,19 @@ ollama serve
 ./llmconsole
 ```
 
+If macOS shows a warning like:
+
+- `Apple could not verify "llmconsole" is free of malware`
+
+then:
+
+1. Try opening `llmconsole`
+2. Open `System Settings` -> `Privacy & Security`
+3. Scroll down to the security section
+4. Click `Open Anyway`
+
+You can also right-click the app or binary in Finder and choose `Open`.
+
 ### Linux
 
 1. Download the Linux release archive
@@ -68,6 +81,13 @@ ollama serve
 ./llmconsole
 ```
 
+If Linux says the file is not executable, run:
+
+```bash
+chmod +x ./llmconsole
+./llmconsole
+```
+
 ### Windows
 
 1. Download the Windows release archive
@@ -80,6 +100,8 @@ ollama serve
 ```
 
 5. Run `llmconsole.exe`
+
+Windows may show a Microsoft Defender SmartScreen warning for an unknown app. If that happens, users can review the warning and choose `More info` -> `Run anyway` only if they trust the downloaded release.
 
 ### For developers
 
@@ -208,3 +230,9 @@ and attach them to the GitHub Release automatically.
 - reqwest
 - serde
 - directories
+
+## Platform notes
+
+- macOS may block unsigned apps with Gatekeeper until the user chooses `Open Anyway`
+- Windows may show a SmartScreen reputation warning for a new unsigned binary
+- Linux usually does not show the same kind of malware dialog, but downloaded binaries may need the executable bit set before they can run
